@@ -1,0 +1,62 @@
+<%layout("layouts/bp.ejs")%>
+<body>
+    <div class="new-form row">
+        <div class="col-8 offset-2">
+            <h3>Add new Listing</h3><br>
+            <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" name="title" required>
+                    <div class="valid-feedback">
+                        Looks good!
+                      </div>
+                      <div class="invalid-feedback">
+                        Please choose a title.
+                      </div>
+                </div>
+                <div class="mb-3">
+                    <label for="des" class="form-label">description</label>
+                    <input type="text" class="form-control" id="des" name="description" required>
+                    <div class="valid-feedback">
+                        Looks good!
+                      </div>
+                      <div class="invalid-feedback">
+                        Please write description.
+                      </div>
+                </div>
+                <div class="mb-3">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="number" class="form-control" id="price" name="price" required>
+                    <div class="invalid-feedback">
+                        Please enter price.
+                      </div>
+                </div>
+                <div class="mb-3">
+                    <label for="img" class="form-label">Upload Image </label>
+                    <input type="file" class="form-control" id="img" name="image" >
+                    
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" class="form-control" id="location" name="location" required>
+                        <div class="invalid-feedback">
+                            Please add a location.
+                          </div>
+                    </div>
+                    <div class="mb-3 col-md-8 ">
+                        <label for="cntry" class="form-label">Country</label>
+                        <input type="text" class="form-control" id="cntry" name="country" required>
+                        <div class="invalid-feedback">
+                            Please add a country.
+                          </div>
+                    </div>
+                </div>
+                
+                <button id="new-btn">Add</button>
+            </form>
+        </div>
+       
+    </div>
+    
+</body>

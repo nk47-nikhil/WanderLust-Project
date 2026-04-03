@@ -1,0 +1,62 @@
+<%layout("layouts/bp.ejs")%>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h3>Edit Listing</h3><br>
+       
+    
+            <form method="POST" action="/listings/<%= list._id %>?_method=PATCH" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label" >Title</label>
+                    <input type="text" class="form-control" required id="title" name="title" value="<%= list.title %>" >
+                    <div class="invalid-feedback">
+                        Please choose a title.
+                      </div>
+                </div>
+                <div class="mb-3">
+                    <label for="des" class="form-label" >description</label>
+                    <textarea class="form-control" id="des" required name="description" ><%= list.description %></textarea>
+                    <div class="invalid-feedback">
+                        Please write description.
+                      </div>
+                </div>
+                <div class="mb-3">
+                    <label for="price" class="form-label" >Price</label>
+                    <input type="number" class="form-control" required id="price" name="price" value="<%= list.price %>">
+                    <div class="invalid-feedback">
+                        Please enter price.
+                      </div>
+                </div>
+
+                <div class="mb-3 preview-img">
+                   <img src="<%= orgImgUrl %>">
+                </div>
+
+                <div class="mb-3">
+                    <label for="img" class="form-label">Image</label>
+                    <input type="file" class="form-control" id="img" name="image" >
+                    
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="location" class="form-label" >Location</label>
+                        <input type="text" class="form-control" required id="location" name="location" value="<%= list.location %>">
+                        <div class="invalid-feedback">
+                            Please add a location.
+                          </div>
+                    </div>
+                    <div class="mb-3 col-md-8 ">
+                        <label for="cntry" class="form-label" >Country</label>
+                        <input type="text" class="form-control" required id="cntry" name="country" value="<%= list.country %>">
+                        <div class="invalid-feedback">
+                            Please add a country.
+                          </div>
+                    </div>
+                </div>
+                <button id="l-edit-btn">Edit</button>
+            </form>
+        </div>
+       
+    </div>
+    
+</body>
